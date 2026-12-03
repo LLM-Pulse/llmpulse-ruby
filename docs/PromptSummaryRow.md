@@ -18,6 +18,10 @@
 | **app_url** | **String** | Opens this prompt in the app. The link names its project, so it opens there for any user with access to that project | [optional] |
 | **country_code** | **String** | Country of the prompt, as in /dimensions/prompts | [optional] |
 | **language_code** | **String** | Language of the prompt, as in /dimensions/prompts | [optional] |
+| **location** | [**TrackingLocation**](TrackingLocation.md) |  | [optional] |
+| **location_id** | **Integer** | Saved tracking location ID, or null for country-level prompts | [optional] |
+| **location_label** | **String** | Saved tracking location label, or null for country-level prompts | [optional] |
+| **location_kind** | **String** | Saved tracking location kind (city, neighborhood or point), or null for country-level prompts | [optional] |
 | **prompt_type** | **String** | Search intent: informational, navigational, commercial or transactional. Null until the prompt is classified | [optional] |
 | **brand_kind** | **String** | Brand focus: brand, brand_other or non_brand. Null until the prompt is classified | [optional] |
 | **tags** | [**Array&lt;TagRef&gt;**](TagRef.md) | Every tag the prompt belongs to | [optional] |
@@ -49,6 +53,10 @@ instance = LLMPulse::PromptSummaryRow.new(
   app_url: null,
   country_code: null,
   language_code: null,
+  location: null,
+  location_id: null,
+  location_label: null,
+  location_kind: null,
   prompt_type: null,
   brand_kind: null,
   tags: null,

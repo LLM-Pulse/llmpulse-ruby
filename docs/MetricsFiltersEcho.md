@@ -11,6 +11,7 @@
 | **collection_ids** | **Array&lt;Integer&gt;** |  | [optional] |
 | **domains** | **Array&lt;String&gt;** |  | [optional] |
 | **country_code** | **String** | Comma-separated country codes | [optional] |
+| **location_id** | **String** | The location_id parameter as sent (one id, none, or a comma-separated list) | [optional] |
 | **language_code** | **String** | Comma-separated language codes | [optional] |
 | **prompt** | **Integer** | The prompt id filter | [optional] |
 | **prompt_type** | **String** | Comma-separated prompt types | [optional] |
@@ -32,6 +33,7 @@ instance = LLMPulse::MetricsFiltersEcho.new(
   collection_ids: null,
   domains: null,
   country_code: null,
+  location_id: null,
   language_code: null,
   prompt: null,
   prompt_type: null,

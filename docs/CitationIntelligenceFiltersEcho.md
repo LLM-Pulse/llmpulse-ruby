@@ -11,6 +11,7 @@
 | **prompt** | **Integer** | The prompt id filter | [optional] |
 | **brand_kind** | **String** |  | [optional] |
 | **country_code** | **String** |  | [optional] |
+| **location_id** | **String** |  | [optional] |
 | **language_code** | **String** |  | [optional] |
 | **from** | **String** | As given | [optional] |
 | **to** | **String** | As given | [optional] |
@@ -33,6 +34,7 @@ instance = LLMPulse::CitationIntelligenceFiltersEcho.new(
   prompt: null,
   brand_kind: null,
   country_code: null,
+  location_id: null,
   language_code: null,
   from: null,
   to: null,

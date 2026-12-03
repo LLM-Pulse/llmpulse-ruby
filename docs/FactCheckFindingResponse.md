@@ -12,6 +12,7 @@
 | **status** | **String** |  |  |
 | **fixed_at** | **Time** | When someone marked the source of the error fixed | [optional] |
 | **project_id** | **Integer** |  |  |
+| **fact_sheet** | [**FactCheckSheetRef**](FactCheckSheetRef.md) |  | [optional] |
 | **from** | **Date** |  | [optional] |
 | **to** | **Date** |  | [optional] |
 | **explanation** | **String** | Why the claim is wrong | [optional] |
@@ -48,6 +49,7 @@ instance = LLMPulse::FactCheckFindingResponse.new(
   status: null,
   fixed_at: null,
   project_id: null,
+  fact_sheet: null,
   from: null,
   to: null,
   explanation: null,

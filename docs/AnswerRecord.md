@@ -7,6 +7,9 @@
 | **id** | **Integer** |  |  |
 | **prompt_id** | **Integer** |  |  |
 | **prompt_text** | **String** |  |  |
+| **location_id** | **Integer** | Saved tracking location ID of this answer&#39;s prompt, or null for country-level prompts | [optional] |
+| **location_label** | **String** | Saved tracking location label of this answer&#39;s prompt, or null for country-level prompts | [optional] |
+| **location_kind** | **String** | Saved tracking location kind (city, neighborhood or point), or null for country-level prompts | [optional] |
 | **model** | **String** |  |  |
 | **executed_at** | **Time** |  |  |
 | **duration_ms** | **Float** | Milliseconds our pipeline spent processing the collected answer, rounded to one decimal place |  |
@@ -29,6 +32,9 @@ instance = LLMPulse::AnswerRecord.new(
   id: null,
   prompt_id: null,
   prompt_text: null,
+  location_id: null,
+  location_label: null,
+  location_kind: null,
   model: null,
   executed_at: null,
   duration_ms: null,

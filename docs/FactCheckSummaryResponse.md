@@ -6,12 +6,13 @@
 | ---- | ---- | ----------- | ----- |
 | **project_id** | **Integer** |  |  |
 | **enabled** | **Boolean** | Fact Check is on for the project. When false every count is zero. |  |
+| **fact_sheet** | [**FactCheckSheetRef**](FactCheckSheetRef.md) |  | [optional] |
 | **from** | **Date** |  |  |
 | **to** | **Date** |  |  |
 | **model** | **String** | The AI model the counts are narrowed to, or null for all | [optional] |
-| **facts_status** | **String** | The read of the brand&#39;s site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off | [optional] |
+| **facts_status** | **String** | The read of the brand&#39;s site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off and for a fact sheet | [optional] |
 | **facts_refreshed_at** | **Time** |  | [optional] |
-| **first_results_at** | **Time** | When the first check finished. Null until then. | [optional] |
+| **first_results_at** | **Time** | When the first check against the website finished. Null until then, and for a fact sheet. | [optional] |
 | **first_check** | [**FactCheckSummaryResponseFirstCheck**](FactCheckSummaryResponseFirstCheck.md) |  | [optional] |
 | **answers_checked** | **Integer** | Answers checked in the window |  |
 | **answers_with_error** | **Integer** | Checked answers holding at least one confirmed error | [optional] |
@@ -33,6 +34,7 @@ require 'llmpulse'
 instance = LLMPulse::FactCheckSummaryResponse.new(
   project_id: null,
   enabled: null,
+  fact_sheet: null,
   from: null,
   to: null,
   model: null,
