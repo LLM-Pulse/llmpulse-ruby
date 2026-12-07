@@ -18,7 +18,7 @@
 | **prompt_type** | **String** | Search intent: informational, navigational, commercial or transactional. Null until the prompt is classified |  |
 | **brand_kind** | **String** | Brand focus: brand, brand_other or non_brand. Null until the prompt is classified |  |
 | **last_executed_at** | **Time** | Null until the prompt has run |  |
-| **tracked** | **Boolean** | Whether scheduled runs include this prompt. False when its project is paused or beyond the plan&#39;s project limit, when the prompt is beyond the plan&#39;s prompt limit (the oldest prompts up to the limit run), or while a located prompt is waiting for location tracking rollout |  |
+| **tracked** | **Boolean** | Whether scheduled runs include this prompt. False when its project is paused or beyond the plan&#39;s project limit, when the prompt is beyond the plan&#39;s prompt limit (the oldest prompts up to the limit run), or when none of the account&#39;s enabled AI models support its saved location |  |
 | **untracked_reason** | **String** | Why tracked is false: pitch_project, paused, project_limit, prompt_limit or location_pending. Null when tracked |  |
 | **app_url** | **String** | Opens this prompt in the app. The link names its project, so it opens there for any user with access to that project |  |
 
