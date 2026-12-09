@@ -10,10 +10,11 @@
 | **page** | **String** |  | [optional] |
 | **query** | **String** |  | [optional] |
 | **search_appearance** | **String** |  | [optional] |
+| **branded_classification** | **String** |  | [optional] |
 | **impressions** | **Integer** |  | [optional] |
 | **clicks** | **Integer** |  | [optional] |
 | **ctr** | **Float** | 0..1 fraction | [optional] |
-| **position** | **Float** | Impression-weighted average position | [optional] |
+| **position** | **Float** | Impression-weighted average position (null when Google omits position) | [optional] |
 | **property** | **String** | Present when grouped by property | [optional] |
 
 ## Example
@@ -28,6 +29,7 @@ instance = LLMPulse::SearchConsoleRowsResponseDataInner.new(
   page: null,
   query: null,
   search_appearance: null,
+  branded_classification: null,
   impressions: null,
   clicks: null,
   ctr: null,

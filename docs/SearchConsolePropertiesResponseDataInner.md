@@ -8,6 +8,8 @@
 | **name** | **String** |  | [optional] |
 | **primary** | **Boolean** | The property read when the property parameter is omitted | [optional] |
 | **type** | **String** |  | [optional] |
+| **platform** | **String** | Present for platform properties (sc-creator-profile:...) | [optional] |
+| **handle** | **String** | Present for platform properties when Google reports an account handle | [optional] |
 | **status** | **String** |  | [optional] |
 | **last_synced_at** | **Time** |  | [optional] |
 
@@ -21,6 +23,8 @@ instance = LLMPulse::SearchConsolePropertiesResponseDataInner.new(
   name: null,
   primary: null,
   type: null,
+  platform: null,
+  handle: null,
   status: null,
   last_synced_at: null
 )

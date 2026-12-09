@@ -7,7 +7,7 @@
 | **impressions** | **Integer** |  | [optional] |
 | **clicks** | **Integer** |  | [optional] |
 | **ctr** | **Float** | 0..1 fraction | [optional] |
-| **position** | **Float** | Impression-weighted average position | [optional] |
+| **position** | **Float** | Impression-weighted average position (null when Google omits position, such as scope&#x3D;generativeAi, discover or googleNews) | [optional] |
 
 ## Example
 
