@@ -19,6 +19,7 @@
 | **tiktok_profile_url** | **String** |  | [optional] |
 | **app_store_url** | **String** |  | [optional] |
 | **google_play_url** | **String** |  | [optional] |
+| **owned_media** | [**UpdateProjectDraftRequestOwnedMedia**](UpdateProjectDraftRequestOwnedMedia.md) |  | [optional] |
 | **suggest** | **Boolean** |  | [optional][default to true] |
 
 ## Example
@@ -42,6 +43,7 @@ instance = LLMPulse::UpdateProjectDraftRequest.new(
   tiktok_profile_url: null,
   app_store_url: null,
   google_play_url: null,
+  owned_media: null,
   suggest: null
 )
 ```
