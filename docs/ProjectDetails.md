@@ -15,6 +15,7 @@
 | **description** | **String** |  | [optional] |
 | **matching_names** | **Array&lt;String&gt;** |  | [optional] |
 | **additional_owned_domains** | **Array&lt;String&gt;** | Other domains the brand owns (at most 10, each a website&#39;s own domain covering its subdomains), whose citations count as owned like the project website. Empty when none | [optional] |
+| **owned_platform_paths** | **Array&lt;String&gt;** | The brand&#39;s own accounts on platforms many companies share (at most 10, host and path in lowercase, such as github.com/acme or medium.com/@acme), as in Brand channels &gt; Other platforms. Links on that host under that path count as owned like the project website; the rest of the platform does not. Empty when none | [optional] |
 | **industry** | **Object** | Industry as stored: one key as a string (e.g. SAAS), or an array of key strings when the project was created with a list or the in-app multi-select. Deliberately untyped so generated clients decode either shape | [optional] |
 | **business_model** | **String** |  | [optional] |
 | **business_model_other** | **String** | Set only when business_model is OTHER | [optional] |
@@ -56,6 +57,7 @@ instance = LLMPulse::ProjectDetails.new(
   description: null,
   matching_names: null,
   additional_owned_domains: null,
+  owned_platform_paths: null,
   industry: null,
   business_model: null,
   business_model_other: null,
