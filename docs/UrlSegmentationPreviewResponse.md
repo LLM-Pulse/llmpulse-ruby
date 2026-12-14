@@ -19,6 +19,7 @@
 | **dsl_source** | **String** |  | [optional] |
 | **segments** | [**Array&lt;UrlSegmentationPreviewSegment&gt;**](UrlSegmentationPreviewSegment.md) |  | [optional] |
 | **unmatched_urls** | [**Array&lt;UrlSegmentationSampleUrl&gt;**](UrlSegmentationSampleUrl.md) |  | [optional] |
+| **suggested_additions** | [**Array&lt;UrlSegmentationSuggestedAddition&gt;**](UrlSegmentationSuggestedAddition.md) | Present when suggest_unmatched&#x3D;true; validated additive AI rule suggestions covering unmatched URLs. | [optional] |
 | **request_id** | **String** |  | [optional] |
 
 ## Example
@@ -42,6 +43,7 @@ instance = LLMPulse::UrlSegmentationPreviewResponse.new(
   dsl_source: null,
   segments: null,
   unmatched_urls: null,
+  suggested_additions: null,
   request_id: null
 )
 ```

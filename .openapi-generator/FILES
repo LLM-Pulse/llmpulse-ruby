@@ -574,6 +574,7 @@ docs/UrlSegmentationPreviewResponse.md
 docs/UrlSegmentationPreviewSegment.md
 docs/UrlSegmentationRule.md
 docs/UrlSegmentationSampleUrl.md
+docs/UrlSegmentationSuggestedAddition.md
 docs/UrlSegmentationUpdateRequest.md
 docs/UrlSegmentationsListResponse.md
 docs/WebAnalyticsQueryResponse.md
@@ -1154,6 +1155,7 @@ lib/llmpulse/models/url_segmentation_preview_response.rb
 lib/llmpulse/models/url_segmentation_preview_segment.rb
 lib/llmpulse/models/url_segmentation_rule.rb
 lib/llmpulse/models/url_segmentation_sample_url.rb
+lib/llmpulse/models/url_segmentation_suggested_addition.rb
 lib/llmpulse/models/url_segmentation_update_request.rb
 lib/llmpulse/models/url_segmentations_list_response.rb
 lib/llmpulse/models/web_analytics_query_response.rb
