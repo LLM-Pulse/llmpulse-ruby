@@ -7,6 +7,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 | [**create_competitor**](CompetitorsApi.md#create_competitor) | **POST** /competitors | Add a competitor |
 | [**delete_competitor**](CompetitorsApi.md#delete_competitor) | **DELETE** /competitors/{id} | Delete a competitor |
 | [**get_competitor_details**](CompetitorsApi.md#get_competitor_details) | **GET** /dimensions/competitors/{id} | Competitor details |
+| [**list_competitor_content**](CompetitorsApi.md#list_competitor_content) | **GET** /competitors/content | List newly published competitor pages |
 | [**list_competitor_suggestions**](CompetitorsApi.md#list_competitor_suggestions) | **GET** /competitors/suggestions | List competitor suggestions |
 | [**list_competitors**](CompetitorsApi.md#list_competitors) | **GET** /dimensions/competitors | List competitors |
 | [**update_competitor**](CompetitorsApi.md#update_competitor) | **PATCH** /competitors/{id} | Update a competitor |
@@ -210,6 +211,93 @@ end
 ### Return type
 
 [**CompetitorDetails**](CompetitorDetails.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_competitor_content
+
+> <CompetitorContentResponse> list_competitor_content(project_id, opts)
+
+List newly published competitor pages
+
+Lists newly published pages detected on tracked competitor domains, newest first, along with whether this project's AI answers already cite each page (`cited`, `citations_count`), summary KPIs, and monitoring status per competitor. History is retained for 90 days. Available on all plans (MCP via OAuth works on every plan; REST API keys require Scale or above, or a grant), on white-label portals, and requires GEO Audits read permission for team members. When two tracked competitors share the same canonical site, unfiltered pages attribute to the first competitor alphabetically (pass `competitor_id` to filter to a specific competitor).
+
+### Examples
+
+```ruby
+require 'time'
+require 'llmpulse'
+# setup authorization
+LLMPulse.configure do |config|
+  # Configure Bearer authorization: BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LLMPulse::CompetitorsApi.new
+project_id = 56 # Integer | Project ID
+opts = {
+  range: 56, # Integer | Number of days to look back, today included (alternative to from/to, which win when both are given). At most 90. Default 30.
+  from: Date.parse('2013-10-20'), # Date | Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today.
+  to: Date.parse('2013-10-20'), # Date | End date (YYYY-MM-DD), inclusive. Defaults to today.
+  competitor_id: 56, # Integer | Filter newly published pages to one tracked competitor id in the project.
+  cited: true, # Boolean | When true, returns only newly published competitor pages already cited in this project's AI answers; when false, returns only uncited pages.
+  page: 56, # Integer | 
+  per_page: 56, # Integer | 
+  output: 'flat' # String | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
+}
+
+begin
+  # List newly published competitor pages
+  result = api_instance.list_competitor_content(project_id, opts)
+  p result
+rescue LLMPulse::ApiError => e
+  puts "Error when calling CompetitorsApi->list_competitor_content: #{e}"
+end
+```
+
+#### Using the list_competitor_content_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CompetitorContentResponse>, Integer, Hash)> list_competitor_content_with_http_info(project_id, opts)
+
+```ruby
+begin
+  # List newly published competitor pages
+  data, status_code, headers = api_instance.list_competitor_content_with_http_info(project_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CompetitorContentResponse>
+rescue LLMPulse::ApiError => e
+  puts "Error when calling CompetitorsApi->list_competitor_content_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **project_id** | **Integer** | Project ID |  |
+| **range** | **Integer** | Number of days to look back, today included (alternative to from/to, which win when both are given). At most 90. Default 30. | [optional] |
+| **from** | **Date** | Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. | [optional] |
+| **to** | **Date** | End date (YYYY-MM-DD), inclusive. Defaults to today. | [optional] |
+| **competitor_id** | **Integer** | Filter newly published pages to one tracked competitor id in the project. | [optional] |
+| **cited** | **Boolean** | When true, returns only newly published competitor pages already cited in this project&#39;s AI answers; when false, returns only uncited pages. | [optional] |
+| **page** | **Integer** |  | [optional][default to 1] |
+| **per_page** | **Integer** |  | [optional][default to 20] |
+| **output** | **String** | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] |
+
+### Return type
+
+[**CompetitorContentResponse**](CompetitorContentResponse.md)
 
 ### Authorization
 
