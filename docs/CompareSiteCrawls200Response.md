@@ -9,11 +9,12 @@
 | **base_run_id** | **Integer** |  |  |
 | **summary** | **Object** |  | [optional] |
 | **deltas** | **Object** |  | [optional] |
+| **transitions** | **Array&lt;Object&gt;** |  | [optional] |
 | **status_transitions** | **Array&lt;Object&gt;** |  | [optional] |
 | **new_urls** | **Array&lt;Object&gt;** |  | [optional] |
 | **removed_urls** | **Array&lt;Object&gt;** |  | [optional] |
 | **robots_diff** | **Object** |  | [optional] |
-| **query_ms** | **Integer** |  | [optional] |
+| **query_ms** | **Float** |  | [optional] |
 | **request_id** | **String** |  |  |
 
 ## Example
@@ -27,6 +28,7 @@ instance = LLMPulse::CompareSiteCrawls200Response.new(
   base_run_id: null,
   summary: null,
   deltas: null,
+  transitions: null,
   status_transitions: null,
   new_urls: null,
   removed_urls: null,

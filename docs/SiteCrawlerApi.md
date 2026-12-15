@@ -1039,6 +1039,7 @@ id = 'id_example' # String |
 project_id = 56 # Integer | Project ID
 opts = {
   section: 'robots', # String | 
+  compare_run_id: 'compare_run_id_example', # String | 
   logs_days: 56, # Integer | 
   limit: 56, # Integer | 
   offset: 56, # Integer | 
@@ -1079,6 +1080,7 @@ end
 | **id** | **String** |  |  |
 | **project_id** | **Integer** | Project ID |  |
 | **section** | **String** |  | [optional][default to &#39;robots&#39;] |
+| **compare_run_id** | **String** |  | [optional] |
 | **logs_days** | **Integer** |  | [optional][default to 30] |
 | **limit** | **Integer** |  | [optional][default to 50] |
 | **offset** | **Integer** |  | [optional][default to 0] |

@@ -9,6 +9,7 @@
 | **ok** | **Boolean** |  | [optional] |
 | **pages_scanned** | **Integer** |  | [optional] |
 | **matches_extracted** | **Integer** |  | [optional] |
+| **matches_by_slug** | **Object** |  | [optional] |
 | **rows_written** | **Integer** |  | [optional] |
 | **artifact_key** | **String** |  | [optional] |
 | **samples** | **Array&lt;Object&gt;** |  | [optional] |
@@ -25,6 +26,7 @@ instance = LLMPulse::RunSiteCrawlExtractions200Response.new(
   ok: null,
   pages_scanned: null,
   matches_extracted: null,
+  matches_by_slug: null,
   rows_written: null,
   artifact_key: null,
   samples: null,

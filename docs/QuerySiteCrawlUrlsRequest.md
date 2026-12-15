@@ -7,6 +7,7 @@
 | **project_id** | **Integer** |  |  |
 | **filter_groups** | **Array&lt;Array&lt;Object&gt;&gt;** |  | [optional] |
 | **preset** | **String** |  | [optional] |
+| **issue_code** | **String** |  | [optional] |
 | **nl_query** | **String** |  | [optional] |
 | **search** | **String** |  | [optional] |
 | **dimension_id** | **Integer** |  | [optional] |
@@ -27,6 +28,7 @@ instance = LLMPulse::QuerySiteCrawlUrlsRequest.new(
   project_id: null,
   filter_groups: null,
   preset: null,
+  issue_code: null,
   nl_query: null,
   search: null,
   dimension_id: null,

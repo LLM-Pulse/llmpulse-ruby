@@ -9,6 +9,9 @@
 | **section** | **String** |  |  |
 | **summary** | **Object** |  | [optional] |
 | **robots_diff** | **Object** |  | [optional] |
+| **languages** | **Array&lt;Object&gt;** |  | [optional] |
+| **near_clusters** | **Array&lt;Object&gt;** |  | [optional] |
+| **sampled_items** | **Array&lt;Object&gt;** |  | [optional] |
 | **total** | **Integer** |  |  |
 | **data** | **Array&lt;Object&gt;** |  |  |
 | **request_id** | **String** |  |  |
@@ -24,6 +27,9 @@ instance = LLMPulse::GetSiteCrawlStructure200Response.new(
   section: null,
   summary: null,
   robots_diff: null,
+  languages: null,
+  near_clusters: null,
+  sampled_items: null,
   total: null,
   data: null,
   request_id: null

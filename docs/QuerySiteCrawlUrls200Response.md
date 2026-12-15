@@ -9,8 +9,8 @@
 | **total** | **Integer** |  |  |
 | **limit** | **Integer** |  | [optional] |
 | **offset** | **Integer** |  | [optional] |
-| **query_ms** | **Integer** |  | [optional] |
-| **compiled_filters** | **Array&lt;Object&gt;** |  | [optional] |
+| **query_ms** | **Float** |  | [optional] |
+| **compiled_filters** | **Array&lt;String&gt;** |  | [optional] |
 | **data** | **Array&lt;Object&gt;** |  |  |
 | **request_id** | **String** |  |  |
 
