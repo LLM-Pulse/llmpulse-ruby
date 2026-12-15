@@ -10,8 +10,8 @@
 | **model** | **String** |  | [optional] |
 | **executed_at** | **Time** |  | [optional] |
 | **claim** | **String** |  | [optional] |
-| **quote** | **String** | The words of the answer | [optional] |
-| **app_url** | **String** | The answer in the app | [optional] |
+| **quote** | **String** |  | [optional] |
+| **app_url** | **String** |  | [optional] |
 
 ## Example
 

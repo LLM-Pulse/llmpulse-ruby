@@ -5,12 +5,11 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **id** | **Integer** |  |  |
-| **title** | **String** | What the AI answers say |  |
-| **truth** | **String** | What is true, from the brand&#39;s facts | [optional] |
+| **title** | **String** |  |  |
+| **truth** | **String** |  | [optional] |
 | **topic** | **String** |  |  |
 | **severity** | **String** |  |  |
 | **status** | **String** |  |  |
-| **fixed_at** | **Time** | When someone marked the source of the error fixed | [optional] |
 
 ## Example
 
@@ -23,8 +22,7 @@ instance = LLMPulse::FactCheckFindingFields.new(
   truth: null,
   topic: null,
   severity: null,
-  status: null,
-  fixed_at: null
+  status: null
 )
 ```
 

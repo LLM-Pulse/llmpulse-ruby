@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **Integer** |  |  |
 | **name** | **String** |  |  |
-| **period** | **String** | The period its facts cover, such as 9M 2026; null when its facts are simply true now | [optional] |
+| **period** | **String** |  | [optional] |
 | **status** | **String** |  |  |
 
 ## Example

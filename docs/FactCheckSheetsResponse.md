@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **project_id** | **Integer** |  |  |
-| **enabled** | **Boolean** | Fact Check is on for the project. When false data is empty. |  |
+| **enabled** | **Boolean** |  |  |
 | **filters** | [**FactCheckFactsResponseFilters**](FactCheckFactsResponseFilters.md) |  | [optional] |
 | **page** | **Integer** |  | [optional] |
 | **per_page** | **Integer** |  | [optional] |

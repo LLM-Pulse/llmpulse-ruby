@@ -5,9 +5,8 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **project_id** | **Integer** |  |  |
-| **enabled** | **Boolean** | Fact Check is on for the project. When false data is empty. |  |
-| **from** | **Date** |  | [optional] |
-| **to** | **Date** |  | [optional] |
+| **enabled** | **Boolean** |  |  |
+| **run_id** | **Integer** |  | [optional] |
 | **filters** | [**FactCheckFindingsResponseFilters**](FactCheckFindingsResponseFilters.md) |  | [optional] |
 | **page** | **Integer** |  | [optional] |
 | **per_page** | **Integer** |  | [optional] |
@@ -23,8 +22,7 @@ require 'llmpulse'
 instance = LLMPulse::FactCheckFindingsResponse.new(
   project_id: null,
   enabled: null,
-  from: null,
-  to: null,
+  run_id: null,
   filters: null,
   page: null,
   per_page: null,

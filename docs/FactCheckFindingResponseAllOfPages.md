@@ -8,8 +8,8 @@
 | **domain** | **String** |  | [optional] |
 | **title** | **String** |  | [optional] |
 | **ownership** | **String** |  | [optional] |
-| **verdict** | **String** | states_wrong: the page states the error; both: it states the error and the truth | [optional] |
-| **cited_in** | **Integer** | Answers that cite the page next to the error | [optional] |
+| **verdict** | **String** |  | [optional] |
+| **cited_in** | **Integer** |  | [optional] |
 | **quote** | **String** |  | [optional] |
 | **action** | **String** |  | [optional] |
 
