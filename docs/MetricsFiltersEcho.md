@@ -19,6 +19,8 @@
 | **competitors** | **Array&lt;Integer&gt;** | Competitor ids from the competitors parameter; empty when it was not given | [optional] |
 | **include_project** | **Boolean** |  | [optional] |
 | **query** | **String** | Only present when a query filter was given | [optional] |
+| **source_type** | **String** | Only present when a source_type filter was given | [optional] |
+| **inline_only** | **Boolean** | Only present when inline_only&#x3D;true was given | [optional] |
 
 ## Example
 
@@ -40,7 +42,9 @@ instance = LLMPulse::MetricsFiltersEcho.new(
   brand_kind: null,
   competitors: null,
   include_project: null,
-  query: null
+  query: null,
+  source_type: null,
+  inline_only: null
 )
 ```
 

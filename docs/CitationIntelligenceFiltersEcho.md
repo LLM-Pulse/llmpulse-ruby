@@ -18,6 +18,7 @@
 | **key** | **String** | The group key, as matched | [optional] |
 | **query** | **String** |  | [optional] |
 | **source_type** | **String** |  | [optional] |
+| **inline_only** | **Boolean** |  | [optional] |
 | **sentiment** | **String** |  | [optional] |
 | **content_gap** | **String** |  | [optional] |
 
@@ -41,6 +42,7 @@ instance = LLMPulse::CitationIntelligenceFiltersEcho.new(
   key: null,
   query: null,
   source_type: null,
+  inline_only: null,
   sentiment: null,
   content_gap: null
 )

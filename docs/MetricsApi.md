@@ -525,7 +525,7 @@ end
 
 Top cited sources
 
-Registrable domains most frequently cited in AI responses for the project, including visible citations and background source references. This endpoint remains a domain rollup when exact-subdomain matching is enabled. Results can be sorted by total responses, average mention rate, or average visibility.
+Registrable domains most frequently cited in AI responses for the project, including visible inline citations (position >= 1) and background source references (position 0, consulted without a visible inline link) unless inline_only=true. Filter by source_type (owned, competitor, third_party, social_media, own_domain, ugc, background) and combine with inline_only=true to exclude background references. This endpoint remains a domain rollup when exact-subdomain matching is enabled. Results can be sorted by total responses, average mention rate, or average visibility.
 
 ### Examples
 
@@ -554,6 +554,8 @@ opts = {
   brand_kind: 'brand', # String | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
   sort: 'total_responses', # String | 
   query: 'query_example', # String | Filter domains by case-insensitive partial match
+  source_type: 'owned', # String | Filter by source ownership or classification list (background keeps position-0 unlinked sources only).
+  inline_only: true, # Boolean | When true, exclude background source references (position 0) and count visible inline citations (position >= 1) only.
   page: 56, # Integer | 
   per_page: 56, # Integer | 
   output: 'flat', # String | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
@@ -606,6 +608,8 @@ end
 | **brand_kind** | **String** | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
 | **sort** | **String** |  | [optional][default to &#39;total_responses&#39;] |
 | **query** | **String** | Filter domains by case-insensitive partial match | [optional] |
+| **source_type** | **String** | Filter by source ownership or classification list (background keeps position-0 unlinked sources only). | [optional] |
+| **inline_only** | **Boolean** | When true, exclude background source references (position 0) and count visible inline citations (position &gt;&#x3D; 1) only. | [optional][default to false] |
 | **page** | **Integer** |  | [optional][default to 1] |
 | **per_page** | **Integer** |  | [optional][default to 20] |
 | **output** | **String** | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] |
