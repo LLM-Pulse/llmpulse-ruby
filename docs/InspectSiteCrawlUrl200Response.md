@@ -14,6 +14,7 @@
 | **logs_by_bot** | **Array&lt;Object&gt;** |  | [optional] |
 | **ai_citations** | **Object** |  | [optional] |
 | **has_html_archive** | **Boolean** |  | [optional] |
+| **has_rendered_html** | **Boolean** |  | [optional] |
 | **js_parity** | **Object** |  | [optional] |
 | **crux** | **Object** |  | [optional] |
 | **request_id** | **String** |  |  |
@@ -34,6 +35,7 @@ instance = LLMPulse::InspectSiteCrawlUrl200Response.new(
   logs_by_bot: null,
   ai_citations: null,
   has_html_archive: null,
+  has_rendered_html: null,
   js_parity: null,
   crux: null,
   request_id: null

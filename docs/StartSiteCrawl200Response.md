@@ -7,6 +7,8 @@
 | **project_id** | **Integer** |  |  |
 | **dry_run** | **Boolean** |  |  |
 | **mode** | **String** |  | [optional] |
+| **render_mode** | **String** |  | [optional] |
+| **max_rendered_urls** | **Integer** |  | [optional] |
 | **start_url** | **String** |  | [optional] |
 | **max_urls** | **Integer** |  | [optional] |
 | **max_depth** | **Integer** |  | [optional] |
@@ -34,6 +36,8 @@ instance = LLMPulse::StartSiteCrawl200Response.new(
   project_id: null,
   dry_run: null,
   mode: null,
+  render_mode: null,
+  max_rendered_urls: null,
   start_url: null,
   max_urls: null,
   max_depth: null,

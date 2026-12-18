@@ -4,9 +4,13 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**create_agent_traffic_export**](AIAgentTrafficApi.md#create_agent_traffic_export) | **POST** /agent_traffic/exports | Create an Agent Analytics bulk export (Scale plan or above) |
 | [**create_url_segmentation**](AIAgentTrafficApi.md#create_url_segmentation) | **POST** /url_segmentations | Create a Shared URL Segmentation (Scale plan or above) |
 | [**delete_url_segmentation**](AIAgentTrafficApi.md#delete_url_segmentation) | **DELETE** /url_segmentations/{id} | Delete a Shared URL Segmentation (Scale plan or above) |
 | [**get_agent_traffic**](AIAgentTrafficApi.md#get_agent_traffic) | **GET** /metrics/agent_traffic | AI bot crawler traffic (Scale plan or above) |
+| [**get_agent_traffic_diagnostics**](AIAgentTrafficApi.md#get_agent_traffic_diagnostics) | **GET** /agent_traffic/diagnostics | Agent crawl diagnostics &amp; waste audit (Scale plan or above) |
+| [**get_agent_traffic_export**](AIAgentTrafficApi.md#get_agent_traffic_export) | **GET** /agent_traffic/exports/{export_id} | Get an Agent Analytics export status &amp; download URL (Scale plan or above) |
+| [**get_agent_traffic_referrals**](AIAgentTrafficApi.md#get_agent_traffic_referrals) | **GET** /agent_traffic/referrals | Crawl-to-Human-Referral Ratio by AI operator (Scale plan or above) |
 | [**get_agent_traffic_segments**](AIAgentTrafficApi.md#get_agent_traffic_segments) | **GET** /agent_traffic/segments | Segmented AI bot &amp; crawler traffic (Scale plan or above) |
 | [**get_ai_traffic**](AIAgentTrafficApi.md#get_ai_traffic) | **GET** /metrics/ai_traffic | AI referral traffic (Scale plan or above) |
 | [**get_web_analytics_schema**](AIAgentTrafficApi.md#get_web_analytics_schema) | **GET** /web_analytics/schema | Web analytics query format (Growth+) |
@@ -16,6 +20,75 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 | [**preview_url_segmentation**](AIAgentTrafficApi.md#preview_url_segmentation) | **POST** /url_segmentations/preview | Preview Shared URL Segmentation rules (Scale plan or above) |
 | [**query_web_analytics**](AIAgentTrafficApi.md#query_web_analytics) | **POST** /web_analytics/query | Live web analytics query (Growth+) |
 | [**update_url_segmentation**](AIAgentTrafficApi.md#update_url_segmentation) | **PATCH** /url_segmentations/{id} | Update a Shared URL Segmentation (Scale plan or above) |
+
+
+## create_agent_traffic_export
+
+> <AgentTrafficExportResponse> create_agent_traffic_export(agent_traffic_export_create_request)
+
+Create an Agent Analytics bulk export (Scale plan or above)
+
+Creates an Agent Analytics bulk export in EU R2 storage (csv.gz, csv, or Enterprise-only parquet) across 6 datasets (per_url, bots_summary, segments_breakdown, crawl_x_logs, diagnostics_waste, referrals_ratio). Self-Serve accounts export up to 14 days and Googlebot + OAI-SearchBot in csv.gz/csv; Enterprise unlocks all 47 bots, 180 days, parquet, and crawl_x_logs. Requires a read_write API key and the Scale plan or above.
+
+### Examples
+
+```ruby
+require 'time'
+require 'llmpulse'
+# setup authorization
+LLMPulse.configure do |config|
+  # Configure Bearer authorization: BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LLMPulse::AIAgentTrafficApi.new
+agent_traffic_export_create_request = LLMPulse::AgentTrafficExportCreateRequest.new({project_id: 37}) # AgentTrafficExportCreateRequest | 
+
+begin
+  # Create an Agent Analytics bulk export (Scale plan or above)
+  result = api_instance.create_agent_traffic_export(agent_traffic_export_create_request)
+  p result
+rescue LLMPulse::ApiError => e
+  puts "Error when calling AIAgentTrafficApi->create_agent_traffic_export: #{e}"
+end
+```
+
+#### Using the create_agent_traffic_export_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AgentTrafficExportResponse>, Integer, Hash)> create_agent_traffic_export_with_http_info(agent_traffic_export_create_request)
+
+```ruby
+begin
+  # Create an Agent Analytics bulk export (Scale plan or above)
+  data, status_code, headers = api_instance.create_agent_traffic_export_with_http_info(agent_traffic_export_create_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AgentTrafficExportResponse>
+rescue LLMPulse::ApiError => e
+  puts "Error when calling AIAgentTrafficApi->create_agent_traffic_export_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **agent_traffic_export_create_request** | [**AgentTrafficExportCreateRequest**](AgentTrafficExportCreateRequest.md) |  |  |
+
+### Return type
+
+[**AgentTrafficExportResponse**](AgentTrafficExportResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 
 ## create_url_segmentation
@@ -243,6 +316,251 @@ end
 - **Accept**: application/json
 
 
+## get_agent_traffic_diagnostics
+
+> <AgentTrafficDiagnosticsResponse> get_agent_traffic_diagnostics(project_id, opts)
+
+Agent crawl diagnostics & waste audit (Scale plan or above)
+
+Crawl health diagnostics for AI bots and search crawlers: waste scorecard (2xx/3xx/4xx/5xx), exact HTTP status codes, bot verification breakdown (RFC 9421, IP CIDR, edge, unverified), TTFB latency histogram, content-type buckets, cache statuses, HTTP methods, and slowest URLs. Requires the Scale plan or above and a connected or imported agent traffic source.
+
+### Examples
+
+```ruby
+require 'time'
+require 'llmpulse'
+# setup authorization
+LLMPulse.configure do |config|
+  # Configure Bearer authorization: BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LLMPulse::AIAgentTrafficApi.new
+project_id = 56 # Integer | Project ID
+opts = {
+  range: 56, # Integer | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
+  from: Time.parse('2013-10-20T19:20:30+01:00'), # Time | 
+  to: Time.parse('2013-10-20T19:20:30+01:00'), # Time | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier.
+  bot: 'bot_example', # String | Filter by bot slug (e.g. googlebot, oai_searchbot, gptbot).
+  bot_category: 'ai_crawler', # String | Filter by bot intent category.
+  host: 'host_example', # String | Filter by exact host.
+  dimension: 'dimension_example', # String | Optional Shared URL segmentation dimension slug.
+  segment: 'segment_example', # String | Optional segment slug filter within the dimension.
+  verified_only: true, # Boolean | Only include requests verified as authentic crawlers.
+  granularity: 'day' # String | 
+}
+
+begin
+  # Agent crawl diagnostics & waste audit (Scale plan or above)
+  result = api_instance.get_agent_traffic_diagnostics(project_id, opts)
+  p result
+rescue LLMPulse::ApiError => e
+  puts "Error when calling AIAgentTrafficApi->get_agent_traffic_diagnostics: #{e}"
+end
+```
+
+#### Using the get_agent_traffic_diagnostics_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AgentTrafficDiagnosticsResponse>, Integer, Hash)> get_agent_traffic_diagnostics_with_http_info(project_id, opts)
+
+```ruby
+begin
+  # Agent crawl diagnostics & waste audit (Scale plan or above)
+  data, status_code, headers = api_instance.get_agent_traffic_diagnostics_with_http_info(project_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AgentTrafficDiagnosticsResponse>
+rescue LLMPulse::ApiError => e
+  puts "Error when calling AIAgentTrafficApi->get_agent_traffic_diagnostics_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **project_id** | **Integer** | Project ID |  |
+| **range** | **Integer** | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] |
+| **from** | **Time** |  | [optional] |
+| **to** | **Time** | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. | [optional] |
+| **bot** | **String** | Filter by bot slug (e.g. googlebot, oai_searchbot, gptbot). | [optional] |
+| **bot_category** | **String** | Filter by bot intent category. | [optional] |
+| **host** | **String** | Filter by exact host. | [optional] |
+| **dimension** | **String** | Optional Shared URL segmentation dimension slug. | [optional] |
+| **segment** | **String** | Optional segment slug filter within the dimension. | [optional] |
+| **verified_only** | **Boolean** | Only include requests verified as authentic crawlers. | [optional][default to false] |
+| **granularity** | **String** |  | [optional] |
+
+### Return type
+
+[**AgentTrafficDiagnosticsResponse**](AgentTrafficDiagnosticsResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_agent_traffic_export
+
+> <AgentTrafficExportResponse> get_agent_traffic_export(project_id, export_id)
+
+Get an Agent Analytics export status & download URL (Scale plan or above)
+
+Returns the status, row count, file size, expiry, and a fresh presigned download URL for a completed Agent Analytics export. Requires the Scale plan or above.
+
+### Examples
+
+```ruby
+require 'time'
+require 'llmpulse'
+# setup authorization
+LLMPulse.configure do |config|
+  # Configure Bearer authorization: BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LLMPulse::AIAgentTrafficApi.new
+project_id = 56 # Integer | Project ID
+export_id = 'export_id_example' # String | Export public_id (e.g. aae_...).
+
+begin
+  # Get an Agent Analytics export status & download URL (Scale plan or above)
+  result = api_instance.get_agent_traffic_export(project_id, export_id)
+  p result
+rescue LLMPulse::ApiError => e
+  puts "Error when calling AIAgentTrafficApi->get_agent_traffic_export: #{e}"
+end
+```
+
+#### Using the get_agent_traffic_export_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AgentTrafficExportResponse>, Integer, Hash)> get_agent_traffic_export_with_http_info(project_id, export_id)
+
+```ruby
+begin
+  # Get an Agent Analytics export status & download URL (Scale plan or above)
+  data, status_code, headers = api_instance.get_agent_traffic_export_with_http_info(project_id, export_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AgentTrafficExportResponse>
+rescue LLMPulse::ApiError => e
+  puts "Error when calling AIAgentTrafficApi->get_agent_traffic_export_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **project_id** | **Integer** | Project ID |  |
+| **export_id** | **String** | Export public_id (e.g. aae_...). |  |
+
+### Return type
+
+[**AgentTrafficExportResponse**](AgentTrafficExportResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_agent_traffic_referrals
+
+> <AgentTrafficReferralsResponse> get_agent_traffic_referrals(project_id, opts)
+
+Crawl-to-Human-Referral Ratio by AI operator (Scale plan or above)
+
+Compares AI bot crawl volume against human referral visits by operator (OpenAI, Anthropic, Perplexity, Google, Bing), combining server-log human referrers and connected GA4 AI referral sessions. Supports output=flat and output=csv. Requires the Scale plan or above and a connected or imported agent traffic source.
+
+### Examples
+
+```ruby
+require 'time'
+require 'llmpulse'
+# setup authorization
+LLMPulse.configure do |config|
+  # Configure Bearer authorization: BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LLMPulse::AIAgentTrafficApi.new
+project_id = 56 # Integer | Project ID
+opts = {
+  range: 56, # Integer | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
+  from: Time.parse('2013-10-20T19:20:30+01:00'), # Time | 
+  to: Time.parse('2013-10-20T19:20:30+01:00'), # Time | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier.
+  dimension: 'dimension_example', # String | Optional Shared URL segmentation dimension slug.
+  segment: 'segment_example', # String | Optional segment slug filter within the dimension.
+  output: 'flat' # String | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
+}
+
+begin
+  # Crawl-to-Human-Referral Ratio by AI operator (Scale plan or above)
+  result = api_instance.get_agent_traffic_referrals(project_id, opts)
+  p result
+rescue LLMPulse::ApiError => e
+  puts "Error when calling AIAgentTrafficApi->get_agent_traffic_referrals: #{e}"
+end
+```
+
+#### Using the get_agent_traffic_referrals_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AgentTrafficReferralsResponse>, Integer, Hash)> get_agent_traffic_referrals_with_http_info(project_id, opts)
+
+```ruby
+begin
+  # Crawl-to-Human-Referral Ratio by AI operator (Scale plan or above)
+  data, status_code, headers = api_instance.get_agent_traffic_referrals_with_http_info(project_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AgentTrafficReferralsResponse>
+rescue LLMPulse::ApiError => e
+  puts "Error when calling AIAgentTrafficApi->get_agent_traffic_referrals_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **project_id** | **Integer** | Project ID |  |
+| **range** | **Integer** | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] |
+| **from** | **Time** |  | [optional] |
+| **to** | **Time** | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. | [optional] |
+| **dimension** | **String** | Optional Shared URL segmentation dimension slug. | [optional] |
+| **segment** | **String** | Optional segment slug filter within the dimension. | [optional] |
+| **output** | **String** | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] |
+
+### Return type
+
+[**AgentTrafficReferralsResponse**](AgentTrafficReferralsResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_agent_traffic_segments
 
 > <AgentTrafficSegmentsResponse> get_agent_traffic_segments(project_id, opts)
@@ -275,8 +593,8 @@ opts = {
   path: 'path_example', # String | Filter by URL path (substring match by default; exact match when path_match=exact).
   path_match: 'contains', # String | How to match the path filter.
   status: '2xx', # String | Filter to URLs with hits in a specific HTTP status class.
-  verified_only: true, # Boolean | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback).
-  active_pages_only: true, # Boolean | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback).
+  verified_only: true, # Boolean | Restrict to requests verified as authentic crawlers.
+  active_pages_only: true, # Boolean | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic).
   output: 'flat' # String | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
 }
 
@@ -322,8 +640,8 @@ end
 | **path** | **String** | Filter by URL path (substring match by default; exact match when path_match&#x3D;exact). | [optional] |
 | **path_match** | **String** | How to match the path filter. | [optional][default to &#39;contains&#39;] |
 | **status** | **String** | Filter to URLs with hits in a specific HTTP status class. | [optional] |
-| **verified_only** | **Boolean** | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). | [optional][default to false] |
-| **active_pages_only** | **Boolean** | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). | [optional][default to false] |
+| **verified_only** | **Boolean** | Restrict to requests verified as authentic crawlers. | [optional][default to false] |
+| **active_pages_only** | **Boolean** | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic). | [optional][default to false] |
 | **output** | **String** | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] |
 
 ### Return type
@@ -597,8 +915,8 @@ opts = {
   status: '2xx', # String | Filter to URLs with hits in a specific HTTP status class.
   dimension: 'dimension_example', # String | Shared URL segmentation dimension slug (defaults to the project's primary shared dimension; pass none to disable).
   segment: 'segment_example', # String | Filter to a single segment slug within the active dimension (including __other__).
-  verified_only: true, # Boolean | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback).
-  active_pages_only: true, # Boolean | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback).
+  verified_only: true, # Boolean | Restrict to requests verified as authentic crawlers.
+  active_pages_only: true, # Boolean | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic).
   sort: 'requests', # String | Sort field (default requests for aggregated, day for by_day; day is valid only when view=by_day).
   sort_dir: 'asc', # String | Sort direction.
   page: 56, # Integer | 
@@ -650,8 +968,8 @@ end
 | **status** | **String** | Filter to URLs with hits in a specific HTTP status class. | [optional] |
 | **dimension** | **String** | Shared URL segmentation dimension slug (defaults to the project&#39;s primary shared dimension; pass none to disable). | [optional] |
 | **segment** | **String** | Filter to a single segment slug within the active dimension (including __other__). | [optional] |
-| **verified_only** | **Boolean** | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). | [optional][default to false] |
-| **active_pages_only** | **Boolean** | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). | [optional][default to false] |
+| **verified_only** | **Boolean** | Restrict to requests verified as authentic crawlers. | [optional][default to false] |
+| **active_pages_only** | **Boolean** | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic). | [optional][default to false] |
 | **sort** | **String** | Sort field (default requests for aggregated, day for by_day; day is valid only when view&#x3D;by_day). | [optional] |
 | **sort_dir** | **String** | Sort direction. | [optional][default to &#39;desc&#39;] |
 | **page** | **Integer** |  | [optional][default to 1] |
