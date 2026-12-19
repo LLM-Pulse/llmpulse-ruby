@@ -389,6 +389,7 @@ docs/ProjectDetails.md
 docs/ProjectDetailsAllOfAgentTraffic.md
 docs/ProjectDetailsAllOfAiTraffic.md
 docs/ProjectDetailsAllOfBingWebmaster.md
+docs/ProjectDetailsAllOfBingWebmasterSites.md
 docs/ProjectDetailsAllOfDataCoverage.md
 docs/ProjectDetailsAllOfPitchRun.md
 docs/ProjectDetailsAllOfSearchConsole.md
@@ -476,6 +477,10 @@ docs/SearchConsoleAiShare.md
 docs/SearchConsoleAiVisibilityGapsResponse.md
 docs/SearchConsoleAiVisibilityGapsResponseDataInner.md
 docs/SearchConsoleApi.md
+docs/SearchConsoleBingComparisonResponse.md
+docs/SearchConsoleBingComparisonResponseCounts.md
+docs/SearchConsoleBingComparisonResponseDataInner.md
+docs/SearchConsoleBingComparisonResponseLeads.md
 docs/SearchConsoleBrandSplitResponse.md
 docs/SearchConsoleBrandSplitResponseUnclassified.md
 docs/SearchConsoleCannibalizationResponse.md
@@ -1030,6 +1035,7 @@ lib/llmpulse/models/project_details.rb
 lib/llmpulse/models/project_details_all_of_agent_traffic.rb
 lib/llmpulse/models/project_details_all_of_ai_traffic.rb
 lib/llmpulse/models/project_details_all_of_bing_webmaster.rb
+lib/llmpulse/models/project_details_all_of_bing_webmaster_sites.rb
 lib/llmpulse/models/project_details_all_of_data_coverage.rb
 lib/llmpulse/models/project_details_all_of_pitch_run.rb
 lib/llmpulse/models/project_details_all_of_search_console.rb
@@ -1112,6 +1118,10 @@ lib/llmpulse/models/search_console_ai_metrics.rb
 lib/llmpulse/models/search_console_ai_share.rb
 lib/llmpulse/models/search_console_ai_visibility_gaps_response.rb
 lib/llmpulse/models/search_console_ai_visibility_gaps_response_data_inner.rb
+lib/llmpulse/models/search_console_bing_comparison_response.rb
+lib/llmpulse/models/search_console_bing_comparison_response_counts.rb
+lib/llmpulse/models/search_console_bing_comparison_response_data_inner.rb
+lib/llmpulse/models/search_console_bing_comparison_response_leads.rb
 lib/llmpulse/models/search_console_brand_split_response.rb
 lib/llmpulse/models/search_console_brand_split_response_unclassified.rb
 lib/llmpulse/models/search_console_cannibalization_response.rb
