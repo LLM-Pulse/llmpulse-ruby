@@ -220,7 +220,7 @@ end
 
 List brand citations
 
-Includes visible citations and background source references. Background references use position 0, meaning no visible rank.
+Includes visible citations and background source references. Background references use position 0, meaning no visible rank. Each AI answer that cites the project's own domains gives at most one row, the own page ranked highest in it (cited in the answer text before background, then the lowest position), so per-URL counts can come out lower than the per-page totals of the Citations page.
 
 ### Examples
 

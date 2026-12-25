@@ -45,6 +45,13 @@ docs/AgentTrafficUrlBotCount.md
 docs/AgentTrafficUrlRow.md
 docs/AgentTrafficUrlsFacets.md
 docs/AgentTrafficUrlsResponse.md
+docs/AiModelCitationRates.md
+docs/AiModelCitationTotals.md
+docs/AiModelCitationTotalsAllOfDistribution.md
+docs/AiModelCitationsPerAnswerResponse.md
+docs/AiModelCitationsPerAnswerResponseByModelInner.md
+docs/AiModelCitationsPerAnswerResponseChartInner.md
+docs/AiModelCitationsPerAnswerResponseFilters.md
 docs/AiModelCitationsRow.md
 docs/AiModelDeclineCounts.md
 docs/AiModelDeclinedAnswersResponse.md
@@ -706,6 +713,13 @@ lib/llmpulse/models/agent_traffic_url_bot_count.rb
 lib/llmpulse/models/agent_traffic_url_row.rb
 lib/llmpulse/models/agent_traffic_urls_facets.rb
 lib/llmpulse/models/agent_traffic_urls_response.rb
+lib/llmpulse/models/ai_model_citation_rates.rb
+lib/llmpulse/models/ai_model_citation_totals.rb
+lib/llmpulse/models/ai_model_citation_totals_all_of_distribution.rb
+lib/llmpulse/models/ai_model_citations_per_answer_response.rb
+lib/llmpulse/models/ai_model_citations_per_answer_response_by_model_inner.rb
+lib/llmpulse/models/ai_model_citations_per_answer_response_chart_inner.rb
+lib/llmpulse/models/ai_model_citations_per_answer_response_filters.rb
 lib/llmpulse/models/ai_model_citations_row.rb
 lib/llmpulse/models/ai_model_decline_counts.rb
 lib/llmpulse/models/ai_model_declined_answers_response.rb
