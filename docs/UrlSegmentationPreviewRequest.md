@@ -9,7 +9,7 @@
 | **dsl_source** | **String** |  | [optional] |
 | **strip_www** | **Boolean** |  | [optional][default to true] |
 | **other_label** | **String** |  | [optional] |
-| **suggest_unmatched** | **Boolean** | When true, generates validated additive AI rule suggestions covering unmatched URLs while keeping existing rules intact. | [optional][default to false] |
+| **suggest_unmatched** | **Boolean** | When true, generates validated additive AI rule suggestions covering unmatched URLs while keeping existing rules intact. They use the monthly LLM Pulse Agent allowance of the account. | [optional][default to false] |
 
 ## Example
 
