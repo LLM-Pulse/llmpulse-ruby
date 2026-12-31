@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **metrics** | **Array&lt;String&gt;** | Requested metrics after alias resolution (mention_rate is echoed as visibility) | [optional] |
 | **granularity** | **String** | day, week or month | [optional] |
-| **model** | **String** | The model filter, or null when absent or not enabled for the account | [optional] |
+| **model** | **String** | The model filter, or null when absent or not enabled for the project | [optional] |
 | **collection_id** | **String** | The collection_id parameter as sent (one id or a comma-separated list) | [optional] |
 | **collection_ids** | **Array&lt;Integer&gt;** |  | [optional] |
 | **domains** | **Array&lt;String&gt;** |  | [optional] |

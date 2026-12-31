@@ -7,7 +7,7 @@
 | **city** | **String** |  | [optional] |
 | **district** | **String** |  | [optional] |
 | **region** | **String** |  | [optional] |
-| **country_code** | **String** |  | [optional] |
+| **country_code** | **String** | Country of the place. It does not replace the top-level &#x60;country_code&#x60;, which defaults to US. | [optional] |
 | **latitude** | **Float** |  | [optional] |
 | **longitude** | **Float** |  | [optional] |
 | **radius_m** | **Integer** |  | [optional] |

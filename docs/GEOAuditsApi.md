@@ -32,7 +32,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 Check a URL for Agent Readiness
 
-Queues an ad-hoc Agent Readiness check for a single public HTTP or HTTPS URL in the project. Private, loopback and non-HTTP URLs are refused with 422 ERR_INVALID_PARAM. Requires a `read_write` scope API key.
+Queues an ad-hoc Agent Readiness check for a single public HTTP or HTTPS URL in the project. Private, loopback and non-HTTP URLs are refused with 422 ERR_INVALID_PARAM. Up to 20 checks per project per hour and 100 per account per day (429 ERR_RATE_LIMITED). Requires a `read_write` scope API key.
 
 ### Examples
 
@@ -245,7 +245,7 @@ end
 
 Delete (archive) a GEO audit
 
-Archives the audit. Requires a `read_write` scope API key and, for team members, delete permission on GEO Audits.
+Archives the audit. Requires a `read_write` scope API key and, for team members, delete permission on Agent Readiness.
 
 ### Examples
 
@@ -393,7 +393,7 @@ end
 
 Get an Agent Simulation run and trace
 
-Returns a single Agent Simulation run and its ordered step-by-step trace. Requires Scale plan or above.
+Returns a single Agent Simulation run and its ordered step-by-step trace. Requires Scale+ plan or above.
 
 ### Examples
 
@@ -685,7 +685,7 @@ end
 
 List Agent Simulation runs
 
-Lists synthetic Agent Simulation runs for a project, newest first. Requires Scale plan or above.
+Lists synthetic Agent Simulation runs for a project, newest first. Requires Scale+ plan or above.
 
 ### Examples
 
@@ -1157,7 +1157,7 @@ end
 
 Run Agent Readiness scan
 
-Queues a new Agent Readiness scan for the project domain, returning the queued scan immediately (or the existing in-flight scan when one is already running). Subject to a 15-minute cooldown and 6 manual scans per hour per project. Requires a `read_write` scope API key.
+Queues a new Agent Readiness scan for the project domain, returning the queued scan immediately (or the existing in-flight scan when one is already running). Subject to a 15-minute cooldown, 6 manual scans per hour per project and 50 per day per account. Requires a `read_write` scope API key.
 
 ### Examples
 
@@ -1226,7 +1226,7 @@ end
 
 Launch an Agent Simulation run
 
-Queues a synthetic Agent Simulation run against a public HTTP or HTTPS URL. Spends monthly simulation credits (`fast`: 1, `standard`: 5, `frontier`: 20; credits expire monthly with no rollover). Requires Scale plan or above and a `read_write` scope API key.
+Queues a synthetic Agent Simulation run against a public HTTP or HTTPS URL. Spends monthly simulation credits (`fast`: 1, `standard`: 5, `frontier`: 20; credits expire monthly with no rollover). Requires Scale+ plan or above and a `read_write` scope API key.
 
 ### Examples
 
@@ -1366,7 +1366,7 @@ end
 
 Update a GEO audit
 
-Updates email alerts, status, or schedule on an audit. Retired audit types can only be paused, archived, or have email alerts toggled (rescheduling or resuming returns `422 ERR_INVALID_PARAM`). Current creatable audit types are one-off. Requires a `read_write` scope API key and, for team members, update permission on GEO Audits (archiving also requires delete permission).
+Updates email alerts, status, or schedule on an audit. Retired audit types can only be paused, archived, or have email alerts toggled (rescheduling or resuming returns `422 ERR_INVALID_PARAM`). Current creatable audit types are one-off. Requires a `read_write` scope API key and, for team members, update permission on Agent Readiness (archiving also requires delete permission).
 
 ### Examples
 
@@ -1437,7 +1437,7 @@ end
 
 Accept or reopen a GEO audit issue
 
-Requires a `read_write` scope API key and, for team members, update permission on GEO Audits.
+Requires a `read_write` scope API key and, for team members, update permission on Agent Readiness.
 
 ### Examples
 

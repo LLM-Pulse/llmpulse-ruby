@@ -8,7 +8,7 @@
 | **models** | **Array&lt;String&gt;** | Non-empty array of AI models to execute for each prompt. |  |
 | **runs** | **Integer** | Independent executions per prompt and model (1 to 10, default 1). | [optional] |
 | **country_code** | **String** | 2-letter ISO country code (default US). | [optional] |
-| **language_code** | **String** | ISO language code (default en). | [optional] |
+| **language_code** | **String** | ISO language code such as &#x60;en&#x60; (default), &#x60;es&#x60; or &#x60;pt-br&#x60;. Only Google AI Mode, Google AI Overviews, Gemini, Claude, DeepSeek and Mistral use it, and Grok when the batch has a location; the other models answer in the language of the prompt. | [optional] |
 | **project_id** | **Integer** | Optional project ID to run brand and competitor mention detection against the project&#39;s configured matchers. | [optional] |
 | **location_id** | **Integer** | Optional saved tracking location ID belonging to project_id. | [optional] |
 | **location** | [**CreateOnDemandBatchRequestLocation**](CreateOnDemandBatchRequestLocation.md) |  | [optional] |
