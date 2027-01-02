@@ -7,6 +7,8 @@
 | **source_id** | **Integer** | The group&#39;s first citation |  |
 | **view** | **String** | url, domain or host |  |
 | **key** | **String** | The URL as cited, the domain or the host |  |
+| **site_kind** | **String** | Domain site kind; null until classified | [optional] |
+| **owner_type** | **String** | Domain owner type; null until classified | [optional] |
 | **total_responses** | **Integer** | Answers citing it |  |
 | **total_citations** | **Integer** |  |  |
 | **citation_rate** | **Float** | total_responses as a percentage (0-100) of citation_rate_denominator |  |
@@ -18,6 +20,8 @@
 | **url** | **String** | url view only. The URL as cited | [optional] |
 | **url_sha256** | **String** | url view only. Key of the cited page, shared by the URL&#39;s variants | [optional] |
 | **normalized_url** | **String** | url view only | [optional] |
+| **page_kind** | **String** | url view only. Cited page kind; null until classified | [optional] |
+| **authorship** | **String** | url view only. Cited page authorship; null until classified | [optional] |
 | **page_cache** | [**CitationPageCache**](CitationPageCache.md) |  | [optional] |
 | **page_mentions** | [**CitationPageMentions**](CitationPageMentions.md) |  | [optional] |
 | **domain** | **String** | domain view only | [optional] |
@@ -34,6 +38,8 @@ instance = LLMPulse::CitationGroupRow.new(
   source_id: null,
   view: null,
   key: null,
+  site_kind: null,
+  owner_type: null,
   total_responses: null,
   total_citations: null,
   citation_rate: null,
@@ -45,6 +51,8 @@ instance = LLMPulse::CitationGroupRow.new(
   url: null,
   url_sha256: null,
   normalized_url: null,
+  page_kind: null,
+  authorship: null,
   page_cache: null,
   page_mentions: null,
   domain: null,

@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **total_responses** | **Integer** | AI Overview runs in the window |  |
+| **total_responses** | **Integer** | Completed AI Overview runs in the window, whether or not Google showed an AI Overview |  |
 | **responses_with_results** | **Integer** | Runs that returned an AI Overview |  |
 | **result_rate** | **Float** |  |  |
 

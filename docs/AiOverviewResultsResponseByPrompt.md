@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **page** | **Integer** |  |  |
 | **per_page** | **Integer** |  |  |
-| **total** | **Integer** | Prompts with an AI Overview run in the window |  |
+| **total** | **Integer** | Prompts with a completed AI Overview run in the window |  |
 | **data** | [**Array&lt;AiOverviewResultsResponseByPromptDataInner&gt;**](AiOverviewResultsResponseByPromptDataInner.md) |  |  |
 
 ## Example

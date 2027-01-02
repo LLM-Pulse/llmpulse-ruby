@@ -19,6 +19,10 @@
 | **query** | **String** |  | [optional] |
 | **source_type** | **String** |  | [optional] |
 | **inline_only** | **Boolean** |  | [optional] |
+| **site_kind** | **String** |  | [optional] |
+| **owner_type** | **String** |  | [optional] |
+| **page_kind** | **String** |  | [optional] |
+| **authorship** | **String** |  | [optional] |
 | **sentiment** | **String** |  | [optional] |
 | **content_gap** | **String** |  | [optional] |
 
@@ -43,6 +47,10 @@ instance = LLMPulse::CitationIntelligenceFiltersEcho.new(
   query: null,
   source_type: null,
   inline_only: null,
+  site_kind: null,
+  owner_type: null,
+  page_kind: null,
+  authorship: null,
   sentiment: null,
   content_gap: null
 )

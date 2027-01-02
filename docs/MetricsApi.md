@@ -556,6 +556,8 @@ opts = {
   query: 'query_example', # String | Filter domains by case-insensitive partial match
   source_type: 'owned', # String | Filter by source ownership or classification list (background keeps position-0 unlinked sources only).
   inline_only: true, # Boolean | When true, exclude background source references (position 0) and count visible inline citations (position >= 1) only.
+  site_kind: 'site_kind_example', # String | Filter by domain site classification (one value or comma-separated list): editorial_publication, community_social, reference_database, organization_site, marketplace_directory, documentation, review_platform, search_portal, mixed, other, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM.
+  owner_type: 'owner_type_example', # String | Filter by domain owner type (one value or comma-separated list): company, government, academic_research, nonprofit_association, individual_community, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM.
   page: 56, # Integer | 
   per_page: 56, # Integer | 
   output: 'flat', # String | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
@@ -610,6 +612,8 @@ end
 | **query** | **String** | Filter domains by case-insensitive partial match | [optional] |
 | **source_type** | **String** | Filter by source ownership or classification list (background keeps position-0 unlinked sources only). | [optional] |
 | **inline_only** | **Boolean** | When true, exclude background source references (position 0) and count visible inline citations (position &gt;&#x3D; 1) only. | [optional][default to false] |
+| **site_kind** | **String** | Filter by domain site classification (one value or comma-separated list): editorial_publication, community_social, reference_database, organization_site, marketplace_directory, documentation, review_platform, search_portal, mixed, other, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. | [optional] |
+| **owner_type** | **String** | Filter by domain owner type (one value or comma-separated list): company, government, academic_research, nonprofit_association, individual_community, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. | [optional] |
 | **page** | **Integer** |  | [optional][default to 1] |
 | **per_page** | **Integer** |  | [optional][default to 20] |
 | **output** | **String** | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] |

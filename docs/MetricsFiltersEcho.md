@@ -21,6 +21,8 @@
 | **query** | **String** | Only present when a query filter was given | [optional] |
 | **source_type** | **String** | Only present when a source_type filter was given | [optional] |
 | **inline_only** | **Boolean** | Only present when inline_only&#x3D;true was given | [optional] |
+| **site_kind** | **String** | Only present when a site_kind filter was given | [optional] |
+| **owner_type** | **String** | Only present when an owner_type filter was given | [optional] |
 
 ## Example
 
@@ -44,7 +46,9 @@ instance = LLMPulse::MetricsFiltersEcho.new(
   include_project: null,
   query: null,
   source_type: null,
-  inline_only: null
+  inline_only: null,
+  site_kind: null,
+  owner_type: null
 )
 ```
 
